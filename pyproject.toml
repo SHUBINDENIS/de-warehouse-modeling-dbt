@@ -1,0 +1,5 @@
+[project]
+name = "de-warehouse-modeling-dbt"
+version = "0.1.0"
+description = "dbt warehouse modeling scaffold with marts, snapshots, tests, and exposures."
+requires-python = ">=3.12"

@@ -1,0 +1,14 @@
+version: 2
+
+exposures:
+  - name: finance_dashboard
+    label: Finance dashboard
+    type: dashboard
+    maturity: medium
+    url: https://example.com/dashboards/finance-daily
+    description: Daily finance overview used by operations and leadership.
+    depends_on:
+      - ref('fct_revenue_daily')
+    owner:
+      name: data-platform
+      email: data@example.com

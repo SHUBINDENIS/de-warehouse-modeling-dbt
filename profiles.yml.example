@@ -1,0 +1,12 @@
+de_warehouse_modeling_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5434
+      user: analytics
+      password: analytics
+      dbname: warehouse
+      schema: analytics
+      threads: 4

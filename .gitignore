@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+target/
+dbt_packages/
+logs/
+dist/
+build/
+*.egg-info/
+*.pyc
+.DS_Store

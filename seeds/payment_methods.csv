@@ -1,0 +1,4 @@
+payment_method,payment_method_group
+card,cards
+bank_transfer,banking
+wallet,wallets

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fct_revenue_daily
+    description: Daily finance mart used by reporting and performance reviews.
+    columns:
+      - name: payment_date
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: payments_total
+        tests:
+          - not_null
