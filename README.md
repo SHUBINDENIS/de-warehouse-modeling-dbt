@@ -1,6 +1,6 @@
 # de-warehouse-modeling-dbt
 
-`de-warehouse-modeling-dbt` is a production-style analytics engineering repository for warehouse modeling on top of fragmented payments data. It is designed to show the signals that matter in a strong Middle Data Engineer or Analytics Engineer portfolio: layered dbt structure, tests, source freshness, exposures, SCD2 snapshots, and marts that answer real finance and operations questions.
+`de-warehouse-modeling-dbt` is an analytics engineering repository for warehouse modeling on top of fragmented payments data. It uses a layered dbt structure, tests, source freshness, exposures, SCD2 snapshots, and marts that answer finance and operations questions.
 
 ## 1. Problem
 
