@@ -2,18 +2,20 @@
 
 ## Dashboard
 
-Finance daily performance
+Finance and merchant performance
 
 ## Questions answered
 
-- How much approved revenue was processed yesterday?
-- Which payment methods drove the biggest day-over-day shifts?
-- Did customer segment mix change compared with last week?
+- How much captured revenue was processed by country yesterday?
+- Which merchants are experiencing worsening payment success rates?
+- Which customer segments have elevated failed payment counts?
 
 ## Required models
 
-- `fct_revenue_daily`
-- `customer_snapshot`
+- `mart_revenue_by_country`
+- `mart_payment_success_metrics`
+- `mart_customer_payments`
+- `dim_merchants`
 
 ## Expected refresh
 

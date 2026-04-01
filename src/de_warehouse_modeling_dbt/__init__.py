@@ -1,1 +1,1 @@
-"""Scaffold package for the dbt warehouse repository."""
+"""dbt warehouse modeling repository package."""

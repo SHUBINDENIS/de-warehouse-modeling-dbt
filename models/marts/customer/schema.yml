@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: mart_customer_payments
+    description: Customer-level payment activity and captured revenue aggregates.
+    columns:
+      - name: payment_date
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: captured_revenue
+        tests:
+          - not_null

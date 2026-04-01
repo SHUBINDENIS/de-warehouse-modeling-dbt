@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_payments_enriched
+    description: Conformed payment model with reusable business flags and joined descriptive attributes.
+    columns:
+      - name: payment_id
+        tests:
+          - not_null
+          - unique
+      - name: payment_method_group
+        tests:
+          - not_null

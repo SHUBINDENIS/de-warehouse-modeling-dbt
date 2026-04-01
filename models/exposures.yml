@@ -1,14 +1,29 @@
 version: 2
 
 exposures:
-  - name: finance_dashboard
-    label: Finance dashboard
+  - name: finance_country_revenue_dashboard
+    label: Finance country revenue dashboard
     type: dashboard
     maturity: medium
-    url: https://example.com/dashboards/finance-daily
-    description: Daily finance overview used by operations and leadership.
+    url: https://example.com/dashboards/finance-country-revenue
+    description: Daily finance reporting for country-level captured and refunded payment performance.
     depends_on:
-      - ref('fct_revenue_daily')
+      - ref('mart_revenue_by_country')
+      - ref('mart_payment_success_metrics')
     owner:
-      name: data-platform
-      email: data@example.com
+      name: finance-analytics
+      email: finance-analytics@example.com
+
+  - name: merchant_operations_review
+    label: Merchant operations weekly review
+    type: dashboard
+    maturity: medium
+    url: https://example.com/dashboards/merchant-operations-review
+    description: Merchant performance and payment health review for operations and risk teams.
+    depends_on:
+      - ref('dim_merchants')
+      - ref('mart_payment_success_metrics')
+      - ref('mart_customer_payments')
+    owner:
+      name: merchant-ops-analytics
+      email: merchant-ops@example.com

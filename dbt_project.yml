@@ -20,4 +20,22 @@ models:
     intermediate:
       +materialized: view
     marts:
-      +materialized: incremental
+      core:
+        +materialized: table
+      finance:
+        +materialized: table
+      customer:
+        +materialized: table
+      ops:
+        +materialized: table
+
+seeds:
+  de_warehouse_modeling_dbt:
+    raw:
+      +schema: raw
+    reference:
+      +schema: reference
+
+snapshots:
+  de_warehouse_modeling_dbt:
+    +target_schema: snapshots

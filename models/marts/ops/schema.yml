@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: mart_payment_success_metrics
+    description: Daily payment success and failure KPI mart by country and payment method group.
+    columns:
+      - name: payment_date
+        tests:
+          - not_null
+      - name: success_rate
+        tests:
+          - not_null

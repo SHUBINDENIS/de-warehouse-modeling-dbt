@@ -1,0 +1,6 @@
+customer_id,customer_country,customer_segment,customer_status,acquisition_channel,signup_date,loaded_at
+cust_001,NL,smb,active,paid_search,2025-05-10,2026-04-01 06:15:00
+cust_002,DE,mid_market,active,partner,2025-08-17,2026-04-01 06:15:00
+cust_003,FR,enterprise,paused,sales,2025-03-21,2026-04-01 06:15:00
+cust_004,US,smb,active,organic,2025-11-02,2026-04-01 06:15:00
+cust_005,GB,mid_market,churned,partner,2025-07-11,2026-04-01 06:15:00

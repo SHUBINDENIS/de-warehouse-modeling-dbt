@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: Source-aligned payment records normalized from raw.payments.
+    columns:
+      - name: payment_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: merchant_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_merchants')
+                field: merchant_id
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['captured', 'failed', 'refunded']
+      - name: amount
+        tests:
+          - not_null
+  - name: stg_customers
+    description: Cleaned customer dimension staging model.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'paused', 'churned']
+  - name: stg_merchants
+    description: Cleaned merchant dimension staging model.
+    columns:
+      - name: merchant_id
+        tests:
+          - not_null
+          - unique
+      - name: merchant_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['active', 'paused', 'review']

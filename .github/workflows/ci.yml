@@ -9,6 +9,28 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: analytics
+          POSTGRES_PASSWORD: analytics
+          POSTGRES_DB: warehouse
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U analytics -d warehouse"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5434
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: analytics
+      POSTGRES_DB: warehouse
+      POSTGRES_SCHEMA: analytics
+      DBT_TARGET: dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,11 +40,26 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Prepare profile
+        run: cp profiles.yml.example profiles.yml
+
       - name: Run lint
         run: make lint
 
       - name: Run tests
         run: make test
+
+      - name: Run dbt parse
+        run: make dbt-parse
+
+      - name: Run dbt seed
+        run: make dbt-seed
+
+      - name: Run dbt build
+        run: make dbt-build
 
       - name: Run validation
         run: make validate

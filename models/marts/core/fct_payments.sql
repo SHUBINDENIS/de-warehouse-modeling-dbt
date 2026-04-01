@@ -1,0 +1,22 @@
+SELECT
+    payment_id,
+    customer_id,
+    merchant_id,
+    payment_date,
+    processed_at,
+    country_code,
+    currency,
+    payment_method,
+    payment_method_group,
+    status,
+    is_refund,
+    amount,
+    fee_amount,
+    captured_amount,
+    captured_fee_amount,
+    refunded_amount,
+    failed_amount,
+    is_captured,
+    is_failed,
+    is_refunded
+FROM {{ ref('int_payments_enriched') }}

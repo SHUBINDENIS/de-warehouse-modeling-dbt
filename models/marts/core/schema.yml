@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_payments
+    description: Atomic payment fact table used as the canonical grain for downstream marts.
+    columns:
+      - name: payment_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: merchant_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_merchants')
+                field: merchant_id
+      - name: status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['captured', 'failed', 'refunded']
+  - name: dim_customers
+    description: Customer dimension for segmentation and lifecycle analysis.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+  - name: dim_merchants
+    description: Current merchant dimension sourced from the latest SCD2 snapshot record.
+    columns:
+      - name: merchant_id
+        tests:
+          - unique
+          - not_null

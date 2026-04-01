@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: mart_revenue_by_country
+    description: Daily country-level finance mart for captured and refunded payment metrics.
+    columns:
+      - name: payment_date
+        tests:
+          - not_null
+      - name: country_code
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null

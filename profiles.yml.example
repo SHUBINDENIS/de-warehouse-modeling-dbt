@@ -1,12 +1,12 @@
 de_warehouse_modeling_dbt:
-  target: dev
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
   outputs:
     dev:
       type: postgres
-      host: localhost
-      port: 5434
-      user: analytics
-      password: analytics
-      dbname: warehouse
-      schema: analytics
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5434') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'analytics') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'analytics') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'warehouse') }}"
+      schema: "{{ env_var('POSTGRES_SCHEMA', 'analytics') }}"
       threads: 4
