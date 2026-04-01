@@ -13,6 +13,7 @@ REQUIRED_PATHS = [
     ROOT / "dbt_project.yml",
     ROOT / "profiles.yml.example",
     ROOT / "docs" / "architecture.md",
+    ROOT / "docs" / "README.md",
     ROOT / "docs" / "runbook.md",
     ROOT / "docs" / "dashboard_spec.md",
     ROOT / "models" / "staging" / "sources.yml",
@@ -74,6 +75,7 @@ def main() -> None:
         "mart_payment_success_metrics",
         "freshness",
         "SCD2",
+        "exposures",
     ]
     missing_terms = [term for term in required_terms if term not in text]
     if missing_terms:

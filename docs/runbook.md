@@ -42,6 +42,13 @@ If freshness fails:
 2. inspect the `loaded_at` column in the relevant source
 3. do not weaken thresholds without explaining the SLA trade-off
 
+To inspect the source timestamps directly:
+
+```bash
+docker compose exec postgres psql -U analytics -d warehouse -c \
+  "select max(loaded_at) as latest_loaded_at from raw.payments;"
+```
+
 ## Troubleshoot failing tests
 
 ### Relationship failure
@@ -69,4 +76,11 @@ docker compose exec postgres psql -U analytics -d warehouse -c \
 ```bash
 docker compose exec postgres psql -U analytics -d warehouse -c \
   "select * from analytics.mart_payment_success_metrics order by payment_date;"
+```
+
+## Inspect snapshot history
+
+```bash
+docker compose exec postgres psql -U analytics -d warehouse -c \
+  "select merchant_id, status, risk_tier, dbt_valid_from, dbt_valid_to from analytics.merchant_status_scd2 order by merchant_id, dbt_valid_from;"
 ```

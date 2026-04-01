@@ -2,6 +2,14 @@
 
 `de-warehouse-modeling-dbt` is an analytics engineering repository for warehouse modeling on top of fragmented payments data. It uses a layered dbt structure, tests, source freshness, exposures, SCD2 snapshots, and marts that answer finance and operations questions.
 
+Key entrypoints:
+
+- [docs/README.md](docs/README.md)
+- [docs/architecture.md](docs/architecture.md)
+- [docs/runbook.md](docs/runbook.md)
+- [models/marts/](models/marts/)
+- [snapshots/merchant_status_scd2.sql](snapshots/merchant_status_scd2.sql)
+
 ## 1. Problem
 
 A payments company has several raw operational datasets:
@@ -124,6 +132,7 @@ cp profiles.yml.example profiles.yml
 ### Load sample raw data and build models
 
 ```bash
+make dbt-parse
 make dbt-seed
 make dbt-build
 ```
@@ -156,6 +165,13 @@ Quality controls included in the repo:
 - `relationships`
 - `accepted_values`
 - custom business tests in `tests/singular/`
+
+Testing strategy:
+
+- schema tests protect keys, relationships, and accepted business enums close to the model contract
+- singular tests protect downstream finance assumptions where a generic dbt test would be too weak
+- `dbt build` runs models, tests, and snapshots together so local validation matches the warehouse dependency graph
+- Python-side tests validate repository metadata, exposures, and documentation signals that support repeatable review
 
 Examples:
 

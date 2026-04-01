@@ -23,3 +23,9 @@ def test_dbt_assets_exist() -> None:
     assert (ROOT / "dbt_project.yml").exists()
     assert (ROOT / "snapshots" / "merchant_status_scd2.sql").exists()
     assert (ROOT / "models" / "exposures.yml").exists()
+
+
+def test_docs_index_points_to_operational_docs() -> None:
+    text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    for fragment in ("architecture.md", "runbook.md", "dashboard_spec.md", "snapshots/"):
+        assert fragment in text

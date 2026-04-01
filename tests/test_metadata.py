@@ -25,3 +25,10 @@ def test_required_business_models_exist() -> None:
         "models/marts/ops/mart_payment_success_metrics.sql",
     ):
         assert (ROOT / relative_path).exists()
+
+
+def test_docs_index_highlights_key_workflows() -> None:
+    text = (ROOT / "docs" / "README.md").read_text(encoding="utf-8")
+    assert "make dbt-parse" in text
+    assert "make dbt-build" in text
+    assert "make dbt-freshness" in text
